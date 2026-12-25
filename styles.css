@@ -341,3 +341,13 @@ section.wf-section { padding: 0; }
   .wf-card { padding: 24px 16px; }
   .wf-pre { padding: 14px 12px; font-size: 11.5px; }
 }
+
+/* grok bot referral */
+.kit .kit-ref { margin: 4px 0 16px; padding-top: 14px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 12.5px; line-height: 1.6; color: var(--dim); }
+.kit-ref a { color: var(--text); }
+.kit-ref .ref-note { display: block; margin-top: 4px; color: var(--dim); }
+.stack-note { border-top: 1px solid var(--line); }
+.stack-note .wrap { padding: 18px 0; font-family: var(--mono); font-size: 13px; color: var(--dim); }
+.stack-note .stack-label { color: var(--accent-2); letter-spacing: 0.08em; text-transform: uppercase; font-size: 12px; margin-right: 10px; }
+.stack-note a { color: var(--muted); }
+.stack-note a:hover { color: var(--text); }
