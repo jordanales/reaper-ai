@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workflows | Reaper AI</title>
+<meta name="description" content="Copy-paste prompts for solo builders using Claude Code and Codex CLI: PR reviews, bug triage, repo audits, tests, scoped refactors, and release notes.">
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:title" content="Workflows | Reaper AI">
+<meta property="og:description" content="Copy-paste prompts for solo builders using Claude Code and Codex CLI.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<meta property="og:image" content="https://reaper-ai-sandy.vercel.app/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Reaper AI logo, a hooded reaper holding a scythe">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/styles.css">
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Reaper AI home"><img class="mark" src="/assets/reaper-logo.png" width="30" height="34" alt=""><span class="wordmark"><span class="wm-muted">reaper</span> <span class="wm-bright">ai</span></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/playbooks/">Playbooks</a>
+      <a href="/workflows/" aria-current="page">Workflows</a>
+      <a href="/tools/">Tools</a>
+      <a href="/kits/">Kits</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="kicker">Workflows</p>
+      <h1>Copy-paste prompts for Claude Code and Codex CLI</h1>
+      <p class="lead">Six short prompts you can paste straight into a session. Each one sets a clear boundary and tells the agent how to verify its own work.</p>
+    </div>
+  </section>
+
+  <section class="wf-section">
+    <div class="wrap">
+      <div class="wf-grid">
+        <article class="wf-card">
+          <div class="wf-head">
+            <span class="wf-num">01</span>
+            <button class="btn btn-small wf-copy" type="button" data-copy-target="wf-prompt-1">Copy prompt</button>
+          </div>
+          <h2>PR Review (No-Fluff Diff Check)</h2>
+          <p class="wf-when">Before merging a branch or reviewing code written by another agent.</p>
+          <pre class="wf-pre" id="wf-prompt-1"><code>Review the current git diff against main.
+Run: git diff main...HEAD
+
+Do not edit any files.
+Report only real issues, ordered by severity:
+1. Bugs, broken edge cases, or logic errors
+2. Security, auth, or data-loss risks
+3. Missing error handling or unchecked inputs
+4. Tests that should be added or updated
+
+For each item, give the file path, line number, why it breaks, and a concrete fix.
+Skip style nitpicks and praise. If nothing is wrong, say "No issues found."</code></pre>
+        </article>
+        <article class="wf-card">
+          <div class="wf-head">
+            <span class="wf-num">02</span>
+            <button class="btn btn-small wf-copy" type="button" data-copy-target="wf-prompt-2">Copy prompt</button>
+          </div>
+          <h2>Bug Triage &amp; Minimal Repro</h2>
+          <p class="wf-when">A feature is failing and you want root cause before any code changes.</p>
+          <pre class="wf-pre" id="wf-prompt-2"><code>Investigate this failure: [PASTE ERROR OR SYMPTOM].
+
+Step 1: Reproduce it with the smallest command or test possible. Show the exact command and output.
+Step 2: Trace the failure to the root cause. Name the exact file, function, and line.
+Step 3: Propose the smallest fix that solves the root cause without changing unrelated code.
+
+Stop after Step 3 and wait for my OK before editing files.</code></pre>
+        </article>
+        <article class="wf-card">
+          <div class="wf-head">
+            <span class="wf-num">03</span>
+            <button class="btn btn-small wf-copy" type="button" data-copy-target="wf-prompt-3">Copy prompt</button>
+          </div>
+          <h2>Repo Audit (Dead Code &amp; Risk Scan)</h2>
+          <p class="wf-when">You are taking over a repo or cleaning up before a launch.</p>
+          <pre class="wf-pre" id="wf-prompt-3"><code>Audit this repository. Do not edit files.
+
+Check for:
+1. Unused files, exports, dependencies, or dead routes
+2. Hardcoded secrets, leaked env vars, or unsafe defaults
+3. Broken or missing scripts in package.json / Makefile
+4. High-risk files with no test coverage
+
+Output a short Markdown table with columns: Category, File, Finding, Suggested Action.
+Keep it under 20 rows, sorted by risk.</code></pre>
+        </article>
+        <article class="wf-card">
+          <div class="wf-head">
+            <span class="wf-num">04</span>
+            <button class="btn btn-small wf-copy" type="button" data-copy-target="wf-prompt-4">Copy prompt</button>
+          </div>
+          <h2>Focused Test Writer</h2>
+          <p class="wf-when">You shipped a change and need tests that actually catch regressions.</p>
+          <pre class="wf-pre" id="wf-prompt-4"><code>Write tests for the changes in: [FILE PATHS OR git diff main...HEAD].
+
+Rules:
+- Match the existing test runner and patterns in this repo.
+- Cover the happy path, one boundary case, and the main failure case.
+- Do not mock what you can run directly.
+- Do not change production code unless a bug makes the test fail; if so, tell me first.
+
+Run the full test command when done and paste the output.</code></pre>
+        </article>
+        <article class="wf-card">
+          <div class="wf-head">
+            <span class="wf-num">05</span>
+            <button class="btn btn-small wf-copy" type="button" data-copy-target="wf-prompt-5">Copy prompt</button>
+          </div>
+          <h2>Scoped Refactor (Zero-Drift Guard)</h2>
+          <p class="wf-when">Cleaning up one messy module without letting the agent touch half the repo.</p>
+          <pre class="wf-pre" id="wf-prompt-5"><code>Refactor [TARGET FILE OR FUNCTION] to [SPECIFIC GOAL].
+
+Constraints:
+- Touch only these files: [LIST FILES].
+- Keep all public function signatures and behavior identical.
+- No new dependencies. No formatting changes outside touched lines.
+
+Before editing, list the exact steps in 5 lines or fewer.
+After editing, run [TEST AND LINT COMMANDS] and show git diff --stat.</code></pre>
+        </article>
+        <article class="wf-card">
+          <div class="wf-head">
+            <span class="wf-num">06</span>
+            <button class="btn btn-small wf-copy" type="button" data-copy-target="wf-prompt-6">Copy prompt</button>
+          </div>
+          <h2>Release &amp; Changelog Prep</h2>
+          <p class="wf-when">Cutting a new version and turning commit history into plain release notes.</p>
+          <pre class="wf-pre" id="wf-prompt-6"><code>Prepare release notes for commits since [LAST TAG OR COMMIT].
+Run: git log --oneline [LAST TAG]..HEAD
+
+Group changes under Added, Fixed, and Changed.
+Write each bullet in plain language for users, not commit jargon.
+Keep PR or issue numbers if present.
+Check for breaking changes or required migration steps and list them at the top.
+
+Do not tag, push, or publish anything. Output the Markdown only.</code></pre>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="wrap">
+      <div class="cta-strip">
+        <div class="cta-copy">
+          <p class="kicker">Go further</p>
+          <p class="cta-text">Want 10 worked Markdown workflows, 4 project templates, 5 offline scripts, and the routing cheat sheet?</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="https://jordanales5.gumroad.com/l/claude-codex-power-kit" rel="noopener">Buy the Power Kit, $19</a>
+          <a class="btn" href="https://jordanales5.gumroad.com/l/starter-claude-agents-md" rel="noopener">Free Starter Pack</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-brand"><img src="/assets/reaper-logo.png" width="22" height="26" alt="" loading="lazy"><span>Built by Reaper Development Group</span></div>
+    <div class="links">
+      <a href="https://x.com/jordanales" rel="noopener">X @jordanales</a>
+      <a href="https://www.threads.net/@jordan_ales" rel="noopener">Threads @jordan_ales</a>
+      <a href="https://jordanales5.gumroad.com" rel="noopener">Gumroad</a>
+    </div>
+    <p class="fine">Reaper AI is independent and not affiliated with or endorsed by Anthropic, OpenAI, or Grok Bot.</p>
+  </div>
+</footer>
+<script src="/site.js" defer></script>
+</body>
+</html>

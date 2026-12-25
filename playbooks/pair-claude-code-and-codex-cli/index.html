@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pair Claude Code and Codex CLI without burning limits | Reaper AI</title>
+<meta name="description" content="Split the work so one agent writes and the other reviews, and keep both from editing the same files at once.">
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:title" content="Pair Claude Code and Codex CLI without burning limits | Reaper AI">
+<meta property="og:description" content="Split the work so one agent writes and the other reviews, and keep both from editing the same files at once.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<meta property="og:image" content="https://reaper-ai-sandy.vercel.app/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Reaper AI logo, a hooded reaper holding a scythe">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../styles.css">
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Reaper AI home"><img class="mark" src="/assets/reaper-logo.png" width="30" height="34" alt=""><span class="wordmark"><span class="wm-muted">reaper</span> <span class="wm-bright">ai</span></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../playbooks/" aria-current="page">Playbooks</a>
+      <a href="/workflows/">Workflows</a>
+      <a href="/tools/">Tools</a>
+      <a href="../../kits/">Kits</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <article>
+    <header class="article-head">
+      <div class="wrap">
+        <div class="article-meta"><a href="/playbooks/">&larr; Playbooks</a><span>01</span><span>6 min read</span></div>
+        <h1>Pair Claude Code and Codex CLI without burning limits</h1>
+        <p class="lead">Split the work so one agent writes and the other reviews, and keep both from editing the same files at once.</p>
+      </div>
+    </header>
+    <div class="wrap article-body">
+      <div class="prose">
+
+<p>Claude Code and Codex CLI both read your repo, edit files, and run commands. Running both on the same task at the same time wastes usage and creates conflicting edits. A cleaner setup gives each tool one job.</p>
+
+<h2>Give each tool a role</h2>
+<p>Pick one agent to write the change and the other to review it. The writer gets the task, edits files, and runs the tests. The reviewer reads the diff and reports problems. It does not edit.</p>
+<p>Which one writes matters less than keeping the roles fixed for a task. If you switch halfway, you lose track of which agent made which change.</p>
+
+<h2>Write the project rules once</h2>
+<p>Claude Code reads <code>CLAUDE.md</code> at the start of a session. Codex CLI reads <code>AGENTS.md</code>. If the two files disagree, the agents will follow different rules.</p>
+<p>Keep one source of truth. Put the shared rules in <code>AGENTS.md</code>, then make <code>CLAUDE.md</code> point to it:</p>
+<pre><code># CLAUDE.md
+Follow the project rules in AGENTS.md.</code></pre>
+<p>Or keep both files and copy changes across whenever you edit one. Either way, check that build commands, test commands, and "ask before doing this" rules match.</p>
+
+<h2>Work on separate branches</h2>
+<p>If you want both agents working at the same time, give each its own git worktree:</p>
+<pre><code>git worktree add ../app-claude -b claude/feature-a
+git worktree add ../app-codex -b codex/feature-b</code></pre>
+<p>Each agent edits its own folder. Nothing collides, and you merge the branches yourself when both are done.</p>
+
+<h2>Hand off with the diff</h2>
+<p>When the writer finishes, commit or stash its work, then give the reviewer the diff and the original task:</p>
+<pre><code>git diff main...HEAD &gt; /tmp/review.diff</code></pre>
+<p>Ask the reviewer for a list of problems with file names and line numbers. Tell it not to change files. Then decide which notes to act on and send those back to the writer.</p>
+
+<h2>Save usage on both</h2>
+<ul>
+<li>Run tests, linters, and formatters yourself or through a script. Don't spend a model call on output a command already gives you.</li>
+<li>Start a fresh session for each new task. Long sessions carry old context into every request.</li>
+<li>Point the agent at the files involved. Pasting a whole repo into the prompt costs more and adds noise.</li>
+<li>If an agent fails the same way twice, stop and rewrite the task. A third try with the same prompt usually fails the same way.</li>
+</ul>
+
+<h2>A simple loop</h2>
+<ol>
+<li>Write the task in five lines or fewer: goal, files, constraints, and how to verify.</li>
+<li>The writer makes the change and runs the tests.</li>
+<li>You read the diff.</li>
+<li>The reviewer reads the diff and lists problems.</li>
+<li>The writer fixes the problems you agree with.</li>
+<li>You run the tests and merge.</li>
+</ol>
+
+<div class="callout"><p class="kicker">Related kit</p><p>The <a href="https://jordanales5.gumroad.com/l/claude-codex-power-kit" rel="noopener">Claude Code &amp; Codex CLI Power Kit</a> ($19) includes software and operations templates for CLAUDE.md and AGENTS.md, plus a routing cheat sheet.</p></div>
+        <nav class="next-prev" aria-label="More playbooks">
+          <span></span>
+          <span><a href="/playbooks/route-tasks-to-cut-ai-spend/">Route tasks across models to cut AI spend &rarr;</a></span>
+        </nav>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-brand"><img src="/assets/reaper-logo.png" width="22" height="26" alt="" loading="lazy"><span>Built by Reaper Development Group</span></div>
+    <div class="links">
+      <a href="https://x.com/jordanales" rel="noopener">X @jordanales</a>
+      <a href="https://www.threads.net/@jordan_ales" rel="noopener">Threads @jordan_ales</a>
+      <a href="https://jordanales5.gumroad.com" rel="noopener">Gumroad</a>
+    </div>
+    <p class="fine">Reaper AI is independent and not affiliated with or endorsed by Anthropic, OpenAI, or Grok Bot.</p>
+  </div>
+</footer>
+<script src="../../site.js" defer></script>
+</body>
+</html>

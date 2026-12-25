@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Route tasks across models to cut AI spend | Reaper AI</title>
+<meta name="description" content="Send each job to the cheapest tool that can finish it, and keep the expensive model for the hard parts.">
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:title" content="Route tasks across models to cut AI spend | Reaper AI">
+<meta property="og:description" content="Send each job to the cheapest tool that can finish it, and keep the expensive model for the hard parts.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<meta property="og:image" content="https://reaper-ai-sandy.vercel.app/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Reaper AI logo, a hooded reaper holding a scythe">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../styles.css">
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Reaper AI home"><img class="mark" src="/assets/reaper-logo.png" width="30" height="34" alt=""><span class="wordmark"><span class="wm-muted">reaper</span> <span class="wm-bright">ai</span></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../playbooks/" aria-current="page">Playbooks</a>
+      <a href="/workflows/">Workflows</a>
+      <a href="/tools/">Tools</a>
+      <a href="../../kits/">Kits</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <article>
+    <header class="article-head">
+      <div class="wrap">
+        <div class="article-meta"><a href="/playbooks/">&larr; Playbooks</a><span>02</span><span>6 min read</span></div>
+        <h1>Route tasks across models to cut AI spend</h1>
+        <p class="lead">Send each job to the cheapest tool that can finish it, and keep the expensive model for the hard parts.</p>
+      </div>
+    </header>
+    <div class="wrap article-body">
+      <div class="prose">
+
+<p>Most AI spend on a solo project comes from sending every job to the strongest model, including jobs a script or a smaller model could finish. Routing fixes that. You sort tasks by what they need, then send each one to the cheapest option that does it well.</p>
+
+<h2>Sort tasks into three groups</h2>
+<p>Deterministic jobs: Counting rows, finding duplicates, listing files, formatting code, renaming in bulk. A script or shell command does these the same way every time and costs nothing per run.</p>
+<p>Simple language jobs: Summaries, first drafts, tagging, reformatting notes, extracting fields from text. A smaller or cheaper model usually handles these.</p>
+<p>Hard reasoning jobs: Debugging across several files, designing a change, reviewing a tricky diff, planning a refactor. Save your strongest model for these.</p>
+
+<h2>Try the local option first</h2>
+<p>Before you ask an agent to look at a CSV, profile it:</p>
+<pre><code>wc -l export.csv
+sort export.csv | uniq -d | wc -l</code></pre>
+<p>Before you ask it to explain a change, read the diff stats:</p>
+<pre><code>git diff --stat</code></pre>
+<p>Often the command answers the question. When it doesn't, you still get a smaller, clearer prompt to hand the model.</p>
+
+<h2>Write a routing table</h2>
+<p>Keep a short table in your repo or notes so you don't decide from scratch each time. For example:</p>
+<pre><code>Task                     Send to
+-----------------------  --------------------------
+Profile or clean a CSV   local script
+Format code              formatter
+Summarize notes          smaller model
+Draft a README           smaller model, then review
+Debug a failing test     coding agent
+Review a large diff      coding agent
+Plan a refactor          strongest model</code></pre>
+<p>Adjust the rows to the tools you pay for. The point is to decide once.</p>
+
+<h2>Cut the context you send</h2>
+<ul>
+<li>Send the files that matter. Use <code>git diff</code> or a file list to narrow it down.</li>
+<li>Ask for the output format you need, such as a short list or a table, so the model doesn't write pages you won't read.</li>
+<li>Clear the session between unrelated tasks.</li>
+<li>Keep <code>AGENTS.md</code> short. Every session loads it.</li>
+</ul>
+
+<h2>Check the result before you trust the savings</h2>
+<p>A cheaper route only saves money if the output holds up. Spot-check a few results from the smaller model against what the stronger one produces. If the cheaper route needs two or three retries, it may cost more than sending the task up a level the first time.</p>
+
+<h2>Track it for a week</h2>
+<p>Note which tool handled each task and whether the result was usable. After a week you'll see which tasks you keep overpaying for. Move those down a level in your routing table.</p>
+
+<div class="callout"><p class="kicker">Related kit</p><p>The <a href="https://jordanales5.gumroad.com/l/claude-codex-power-kit" rel="noopener">Claude Code &amp; Codex CLI Power Kit</a> ($19) includes a routing cheat sheet for choosing between a local command, Claude Code, and Codex CLI.</p></div>
+        <nav class="next-prev" aria-label="More playbooks">
+          <span><a href="/playbooks/pair-claude-code-and-codex-cli/">&larr; Pair Claude Code and Codex CLI without burning limits</a></span>
+          <span><a href="/playbooks/agent-skills-and-handoff-briefs/">Write agent skills and handoff briefs that don't drift &rarr;</a></span>
+        </nav>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-brand"><img src="/assets/reaper-logo.png" width="22" height="26" alt="" loading="lazy"><span>Built by Reaper Development Group</span></div>
+    <div class="links">
+      <a href="https://x.com/jordanales" rel="noopener">X @jordanales</a>
+      <a href="https://www.threads.net/@jordan_ales" rel="noopener">Threads @jordan_ales</a>
+      <a href="https://jordanales5.gumroad.com" rel="noopener">Gumroad</a>
+    </div>
+    <p class="fine">Reaper AI is independent and not affiliated with or endorsed by Anthropic, OpenAI, or Grok Bot.</p>
+  </div>
+</footer>
+<script src="../../site.js" defer></script>
+</body>
+</html>

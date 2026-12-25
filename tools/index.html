@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLAUDE.md &amp; AGENTS.md Generator | Reaper AI</title>
+<meta name="description" content="Free generator for CLAUDE.md and AGENTS.md files. Pick a stack, set your commands and guardrails, then copy or download both files.">
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:title" content="CLAUDE.md &amp; AGENTS.md Generator | Reaper AI">
+<meta property="og:description" content="Free generator for CLAUDE.md and AGENTS.md files. Pick a stack, set your commands and guardrails, then copy or download both files.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<meta property="og:image" content="https://reaper-ai-sandy.vercel.app/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Reaper AI logo, a hooded reaper holding a scythe">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/styles.css">
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Reaper AI home"><img class="mark" src="/assets/reaper-logo.png" width="30" height="34" alt=""><span class="wordmark"><span class="wm-muted">reaper</span> <span class="wm-bright">ai</span></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/playbooks/">Playbooks</a>
+      <a href="/workflows/">Workflows</a>
+      <a href="/tools/" aria-current="page">Tools</a>
+      <a href="/kits/">Kits</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="page-head tool-head">
+    <div class="wrap">
+      <p class="kicker">Free tool</p>
+      <h1>CLAUDE.md &amp; AGENTS.md Generator</h1>
+      <p class="lead">Fill in your project, pick a stack, and choose your guardrails. Both files update as you type. Copy them or download them straight into your repo. Nothing you enter leaves your browser.</p>
+    </div>
+  </section>
+
+  <section class="tool-section">
+    <div class="wrap">
+      <form class="generator" id="generator" autocomplete="off">
+        <div class="gen-inputs">
+          <div class="field">
+            <label class="field-label" for="project-name">Project name</label>
+            <input class="input" id="project-name" name="project" type="text" value="my-app" placeholder="my-app" spellcheck="false">
+          </div>
+
+          <fieldset class="field">
+            <legend class="field-label">Stack preset</legend>
+            <div class="presets" id="presets" role="radiogroup" aria-label="Stack preset">
+              <button class="preset" type="button" role="radio" data-preset="next" aria-checked="true">Next.js / TypeScript</button>
+              <button class="preset" type="button" role="radio" data-preset="ios" aria-checked="false">iOS / Swift</button>
+              <button class="preset" type="button" role="radio" data-preset="python" aria-checked="false">Python</button>
+              <button class="preset" type="button" role="radio" data-preset="shopify" aria-checked="false">Shopify App</button>
+              <button class="preset" type="button" role="radio" data-preset="node" aria-checked="false">Node / TypeScript</button>
+              <button class="preset" type="button" role="radio" data-preset="custom" aria-checked="false">Custom</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend class="field-label">Commands</legend>
+            <div class="cmd-grid">
+              <label class="cmd"><span>Dev / Run</span><input class="input mono-input" id="cmd-dev" type="text" spellcheck="false"></label>
+              <label class="cmd"><span>Test</span><input class="input mono-input" id="cmd-test" type="text" spellcheck="false"></label>
+              <label class="cmd"><span>Lint / Typecheck</span><input class="input mono-input" id="cmd-lint" type="text" spellcheck="false"></label>
+              <label class="cmd"><span>Build</span><input class="input mono-input" id="cmd-build" type="text" spellcheck="false"></label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label class="field-label" for="paths">Key paths <span class="optional">one per line</span></label>
+            <textarea class="input mono-input" id="paths" rows="4" spellcheck="false"></textarea>
+          </div>
+
+          <fieldset class="field">
+            <legend class="field-label">Agent guardrails</legend>
+            <div class="checks" id="guardrails">
+              <label class="check"><input type="checkbox" data-guard="verify" checked><span class="box" aria-hidden="true"></span><span>Run tests and lint before finishing</span></label>
+              <label class="check"><input type="checkbox" data-guard="secrets" checked><span class="box" aria-hidden="true"></span><span>Never commit secrets, <code>.env</code> files, or API keys</span></label>
+              <label class="check"><input type="checkbox" data-guard="destructive" checked><span class="box" aria-hidden="true"></span><span>Ask before destructive git or database changes</span></label>
+              <label class="check"><input type="checkbox" data-guard="plan" checked><span class="box" aria-hidden="true"></span><span>Plan first before touching more than 3 files</span></label>
+              <label class="check"><input type="checkbox" data-guard="diffs" checked><span class="box" aria-hidden="true"></span><span>Keep diffs tight (no unrelated refactors)</span></label>
+              <label class="check"><input type="checkbox" data-guard="steps"><span class="box" aria-hidden="true"></span><span>Prefer small, verifiable steps over big rewrites</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label class="field-label" for="extra-rules">Extra repo rules <span class="optional">optional, one per line</span></label>
+            <textarea class="input" id="extra-rules" rows="3" placeholder="Use pnpm, not npm" spellcheck="false"></textarea>
+          </div>
+        </div>
+
+        <div class="gen-output">
+          <div class="output-panel">
+            <div class="out-tabs" role="tablist" aria-label="Output file">
+              <button class="out-tab" role="tab" id="out-tab-claude" aria-controls="out-panel" aria-selected="true" type="button">CLAUDE.md</button>
+              <button class="out-tab" role="tab" id="out-tab-agents" aria-controls="out-panel" aria-selected="false" tabindex="-1" type="button">AGENTS.md</button>
+            </div>
+            <div class="out-actions">
+              <button class="btn btn-small btn-primary" id="copy-btn" type="button">Copy</button>
+              <button class="btn btn-small" id="download-btn" type="button">Download</button>
+              <button class="btn btn-small" id="download-both-btn" type="button">Download both</button>
+              <span class="out-status" id="out-status" role="status" aria-live="polite"></span>
+            </div>
+            <div class="out-panel" role="tabpanel" id="out-panel" aria-labelledby="out-tab-claude" tabindex="0">
+              <pre class="out-pre" id="output"></pre>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="wrap">
+      <div class="cta-strip">
+        <div class="cta-copy">
+          <p class="kicker">Go further</p>
+          <p class="cta-text">Want 4 full templates, 10 ready-to-run workflows, 5 offline scripts, and the routing cheat sheet?</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="https://jordanales5.gumroad.com/l/claude-codex-power-kit" rel="noopener">Buy the Power Kit, $19</a>
+          <a class="btn" href="https://jordanales5.gumroad.com/l/starter-claude-agents-md" rel="noopener">Free Starter Pack</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-brand"><img src="/assets/reaper-logo.png" width="22" height="26" alt="" loading="lazy"><span>Built by Reaper Development Group</span></div>
+    <div class="links">
+      <a href="https://x.com/jordanales" rel="noopener">X @jordanales</a>
+      <a href="https://www.threads.net/@jordan_ales" rel="noopener">Threads @jordan_ales</a>
+      <a href="https://jordanales5.gumroad.com" rel="noopener">Gumroad</a>
+    </div>
+    <p class="fine">Reaper AI is independent and not affiliated with or endorsed by Anthropic, OpenAI, or Grok Bot.</p>
+  </div>
+</footer>
+<script src="/site.js" defer></script>
+<script src="/tools.js" defer></script>
+</body>
+</html>

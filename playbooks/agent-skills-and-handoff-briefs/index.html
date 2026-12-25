@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Write agent skills and handoff briefs that don't drift | Reaper AI</title>
+<meta name="description" content="Give an agent a fixed goal, clear inputs, and a way to check its own work before it hands back.">
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:title" content="Write agent skills and handoff briefs that don't drift | Reaper AI">
+<meta property="og:description" content="Give an agent a fixed goal, clear inputs, and a way to check its own work before it hands back.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<meta property="og:image" content="https://reaper-ai-sandy.vercel.app/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Reaper AI logo, a hooded reaper holding a scythe">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../styles.css">
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Reaper AI home"><img class="mark" src="/assets/reaper-logo.png" width="30" height="34" alt=""><span class="wordmark"><span class="wm-muted">reaper</span> <span class="wm-bright">ai</span></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../playbooks/" aria-current="page">Playbooks</a>
+      <a href="/workflows/">Workflows</a>
+      <a href="/tools/">Tools</a>
+      <a href="../../kits/">Kits</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <article>
+    <header class="article-head">
+      <div class="wrap">
+        <div class="article-meta"><a href="/playbooks/">&larr; Playbooks</a><span>03</span><span>7 min read</span></div>
+        <h1>Write agent skills and handoff briefs that don't drift</h1>
+        <p class="lead">Give an agent a fixed goal, clear inputs, and a way to check its own work before it hands back.</p>
+      </div>
+    </header>
+    <div class="wrap article-body">
+      <div class="prose">
+
+<p>A skill is a saved set of instructions an agent follows for a repeated task. A handoff brief is the note you give an agent, or another person, to pick up a task. Both drift when the goal is vague, the steps depend on memory, or nobody checks the output.</p>
+
+<h2>What makes a skill drift</h2>
+<ul>
+<li>The trigger is unclear, so the agent uses the skill for tasks it wasn't written for.</li>
+<li>Steps say "handle" or "review" without saying what done looks like.</li>
+<li>The skill assumes files, tools, or accounts that aren't there.</li>
+<li>It grows every time something goes wrong, until nobody reads it.</li>
+</ul>
+
+<h2>A skill template</h2>
+<pre><code># Skill: Release notes from merged PRs
+
+## Use when
+The user asks for release notes or a changelog for a version.
+
+## Inputs
+- Git tag or commit range
+- Output path, default CHANGELOG.md
+
+## Steps
+1. Run: git log --oneline &lt;range&gt;
+2. Group commits into Added, Fixed, Changed.
+3. Rewrite each line in plain language. Keep PR numbers.
+4. Write the result to the output path.
+
+## Done when
+- Every commit in the range appears once.
+- No commit hash is missing a description.
+
+## Do not
+- Push, tag, or publish anything.
+- Invent changes that aren't in the log.</code></pre>
+<p>The "Done when" and "Do not" sections do most of the work. They give the agent a check it can run and a boundary it shouldn't cross.</p>
+
+<h2>A handoff brief template</h2>
+<pre><code>Goal: Add CSV export to the reports page.
+Files: src/reports/, src/lib/csv.ts
+Constraints: No new dependencies. Don't change the API routes.
+Already tried: Streaming export broke on Safari.
+Verify: npm test, then export a report with 0 rows and 500 rows.
+Report back: Files changed, test output, anything left undone.</code></pre>
+<p>Six fields. If you can't fill one in, that's usually the part that causes trouble later.</p>
+
+<h2>Keep skills short</h2>
+<p>If a skill runs past a page or two, split it. Put shared rules, like commit style or test commands, in <code>AGENTS.md</code> and let each skill cover one task. Shorter skills are easier to update and less likely to contradict each other.</p>
+
+<h2>Test a skill like code</h2>
+<ol>
+<li>Start a fresh session so old context doesn't help it along.</li>
+<li>Give it a normal case and check the output against "Done when".</li>
+<li>Give it an edge case, like an empty range or a missing file.</li>
+<li>Fix the skill, and rerun both cases.</li>
+</ol>
+<p>Save the test inputs next to the skill. When you change it later, you can rerun the same checks.</p>
+
+<h2>Review handoffs when they come back</h2>
+<p>Compare what came back to the brief. Did it touch files outside the list? Did it skip the verify step? If the result drifted, fix the brief first. Rewriting the same brief with more detail usually beats adding rules to the agent's general instructions.</p>
+
+<div class="callout"><p class="kicker">Related kit</p><p>The free <a href="https://jordanales5.gumroad.com/l/starter-claude-agents-md" rel="noopener">Starter CLAUDE.md &amp; AGENTS.md Pack</a> has five templates you can edit instead of starting from a blank file.</p></div>
+        <nav class="next-prev" aria-label="More playbooks">
+          <span><a href="/playbooks/route-tasks-to-cut-ai-spend/">&larr; Route tasks across models to cut AI spend</a></span>
+          <span><a href="/playbooks/ship-solo-apps-faster/">Ship solo apps faster with AI coding agents &rarr;</a></span>
+        </nav>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-brand"><img src="/assets/reaper-logo.png" width="22" height="26" alt="" loading="lazy"><span>Built by Reaper Development Group</span></div>
+    <div class="links">
+      <a href="https://x.com/jordanales" rel="noopener">X @jordanales</a>
+      <a href="https://www.threads.net/@jordan_ales" rel="noopener">Threads @jordan_ales</a>
+      <a href="https://jordanales5.gumroad.com" rel="noopener">Gumroad</a>
+    </div>
+    <p class="fine">Reaper AI is independent and not affiliated with or endorsed by Anthropic, OpenAI, or Grok Bot.</p>
+  </div>
+</footer>
+<script src="../../site.js" defer></script>
+</body>
+</html>
