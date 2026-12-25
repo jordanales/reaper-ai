@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ship solo apps faster with AI coding agents | Reaper AI</title>
+<meta name="description" content="Cut scope into small slices, verify each one, and deploy previews before anything goes live.">
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:title" content="Ship solo apps faster with AI coding agents | Reaper AI">
+<meta property="og:description" content="Cut scope into small slices, verify each one, and deploy previews before anything goes live.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<meta property="og:image" content="https://reaper-ai-sandy.vercel.app/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Reaper AI logo, a hooded reaper holding a scythe">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../styles.css">
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Reaper AI home"><img class="mark" src="/assets/reaper-logo.png" width="30" height="34" alt=""><span class="wordmark"><span class="wm-muted">reaper</span> <span class="wm-bright">ai</span></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../playbooks/" aria-current="page">Playbooks</a>
+      <a href="/workflows/">Workflows</a>
+      <a href="/tools/">Tools</a>
+      <a href="../../kits/">Kits</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <article>
+    <header class="article-head">
+      <div class="wrap">
+        <div class="article-meta"><a href="/playbooks/">&larr; Playbooks</a><span>04</span><span>6 min read</span></div>
+        <h1>Ship solo apps faster with AI coding agents</h1>
+        <p class="lead">Cut scope into small slices, verify each one, and deploy previews before anything goes live.</p>
+      </div>
+    </header>
+    <div class="wrap article-body">
+      <div class="prose">
+
+<p>Coding agents type faster than you do. The slow part of shipping solo is deciding what to build, checking that it works, and getting it deployed without breaking what's live. A few habits keep agents useful through all three.</p>
+
+<h2>Write the slice before the prompt</h2>
+<p>Before you open the agent, write down the smallest piece you can ship and check. "Add a contact form that sends to my email and shows a success message" is a slice. "Build the website" is a project.</p>
+<p>Small slices are easier to review. If the agent goes wrong, you lose an hour of work.</p>
+
+<h2>Set up the project rules early</h2>
+<p>Add <code>AGENTS.md</code> or <code>CLAUDE.md</code> on day one with:</p>
+<ul>
+<li>How to install, run, and build</li>
+<li>The test or lint command that checks a change</li>
+<li>Folders the agent shouldn't touch</li>
+<li>Actions that need your OK, like deploys, database changes, or deleting files</li>
+</ul>
+<p>This saves you from repeating the same setup in every prompt.</p>
+
+<h2>Commit before each agent run</h2>
+<pre><code>git add -A &amp;&amp; git commit -m "before: contact form"</code></pre>
+<p>If the run goes badly, <code>git diff</code> shows exactly what changed and <code>git checkout</code> gets you back. Commit again after each slice that passes.</p>
+
+<h2>Make the agent verify its own work</h2>
+<p>End each task with the check you want run:</p>
+<pre><code>When done, run npm run build and npm test.
+Paste the output. If either fails, fix it before reporting back.</code></pre>
+<p>Then read the diff yourself. Agents can report success while leaving a broken edge case.</p>
+
+<h2>Deploy a preview first</h2>
+<p>Most hosts, Vercel included, can build a preview URL for each deploy. Push the slice to a preview, open it on your phone, and click through the change. Promote it to production only after that.</p>
+<p>Check these on the preview:</p>
+<ul>
+<li>The page loads and returns no errors</li>
+<li>Links and forms work</li>
+<li>The layout holds up on a narrow screen</li>
+<li>Nothing private, like keys or test data, shows up in the page</li>
+</ul>
+
+<h2>Keep a shipping log</h2>
+<p>Write one line per slice: what shipped, what broke, what the agent got wrong. Patterns show up fast. If the agent keeps missing mobile layout, add that check to your project rules.</p>
+
+<h2>Know when to stop delegating</h2>
+<p>Payments, auth, data deletion, and anything that emails users deserve a manual review even when the tests pass. Let the agent draft those changes. Read every line before they go live.</p>
+
+<div class="callout"><p class="kicker">Related kit</p><p>Browse the <a href="/kits/">kits</a> for templates and workflows you can drop into your repo.</p></div>
+        <nav class="next-prev" aria-label="More playbooks">
+          <span><a href="/playbooks/agent-skills-and-handoff-briefs/">&larr; Write agent skills and handoff briefs that don't drift</a></span>
+          <span><a href="/kits/">See the kits &rarr;</a></span>
+        </nav>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-brand"><img src="/assets/reaper-logo.png" width="22" height="26" alt="" loading="lazy"><span>Built by Reaper Development Group</span></div>
+    <div class="links">
+      <a href="https://x.com/jordanales" rel="noopener">X @jordanales</a>
+      <a href="https://www.threads.net/@jordan_ales" rel="noopener">Threads @jordan_ales</a>
+      <a href="https://jordanales5.gumroad.com" rel="noopener">Gumroad</a>
+    </div>
+    <p class="fine">Reaper AI is independent and not affiliated with or endorsed by Anthropic, OpenAI, or Grok Bot.</p>
+  </div>
+</footer>
+<script src="../../site.js" defer></script>
+</body>
+</html>
