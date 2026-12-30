@@ -195,7 +195,7 @@ section#waitlist { padding: 0; }
   .terminal-cell { padding: 28px 20px; }
   .card, .kit { padding: 26px 20px; }
   .signup form { flex-direction: column; gap: 10px; }
-  .signup input[type="email"] { border-right: 1px solid var(--line-2); width: 100%; }
+  .signup input[type="email"] { flex: none; height: 46px; border-right: 1px solid var(--line-2); width: 100%; }
   .signup .btn { width: 100%; }
   .feature .actions .btn, .kit .btn { width: 100%; }
   .page-head, .article-head { padding-top: 48px; }
