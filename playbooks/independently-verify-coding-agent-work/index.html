@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to independently verify a coding agent's work | Reaper AI</title>
+<meta name="description" content="Re-run the tests yourself, map each requirement to evidence, and treat the agent's summary as a claim until you check it.">
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:title" content="How to independently verify a coding agent's work | Reaper AI">
+<meta property="og:description" content="Re-run the tests yourself, map each requirement to evidence, and treat the agent's summary as a claim until you check it.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="canonical" href="https://reaperai.dev/playbooks/independently-verify-coding-agent-work/">
+<meta property="og:url" content="https://reaperai.dev/playbooks/independently-verify-coding-agent-work/">
+<meta name="twitter:image" content="https://reaperai.dev/assets/og/independently-verify-coding-agent-work.png">
+<meta property="og:image" content="https://reaperai.dev/assets/og/independently-verify-coding-agent-work.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Playbook preview: How to independently verify a coding agent's work">
+<meta name="twitter:image:alt" content="Playbook preview: How to independently verify a coding agent's work">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../styles.css">
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Reaper AI home"><img class="mark" src="/assets/reaper-logo.png" width="30" height="34" alt=""><span class="wordmark"><span class="wm-muted">reaper</span> <span class="wm-bright">ai</span></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../playbooks/" aria-current="page">Playbooks</a>
+      <a href="/workflows/">Workflows</a>
+      <a href="/tools/">Tools</a>
+      <a href="../../kits/">Kits</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <article>
+    <header class="article-head">
+      <div class="wrap">
+        <div class="article-meta"><a href="/playbooks/">&larr; Playbooks</a><span>06</span><span>7 min read</span><span>Last checked: December 29, 2026</span></div>
+        <h1>How to independently verify a coding agent's work</h1>
+        <p class="lead">Re-run the tests yourself, map each requirement to evidence, and treat the agent's summary as a claim until you check it.</p>
+      </div>
+    </header>
+    <div class="wrap article-body">
+      <div class="prose">
+
+<p>A coding agent can finish a task and report that every requirement landed, the tests ran, and the checks passed. That report is useful. It is still a claim. Review the work the same way you would review a pull request from someone you have not watched type: look at the diff, run the commands, and match each requirement to something you can see.</p>
+
+<h2>Write the requirements down first</h2>
+<p>Independent verification needs a list that does not come from the agent. Before the run, write the requirements in a short checklist:</p>
+<pre><code>1. Contact form posts to /api/contact
+2. Empty email shows an error and does not submit
+3. Success message appears after a valid submit
+4. npm test passes
+5. No files outside src/contact/ change</code></pre>
+<p>If the original task lived only in chat, copy it into that list before you review. A vague "looks good" from the agent cannot be checked against a vague request.</p>
+
+<h2>Read the diff, not the summary</h2>
+<p>Start with the files that changed:</p>
+<pre><code>git diff main...HEAD
+git diff --stat main...HEAD
+git log --oneline main..HEAD</code></pre>
+<p>Walk the checklist against the diff. For each requirement, name the file and the change that implements it. If a requirement has no matching change, it is not done, even if the summary says it is.</p>
+<p>Also look for work the task did not ask for. Extra refactors, deleted tests, and edits outside the named files are review items. They may be fine. They still need a reason.</p>
+
+<h2>Re-run the tests yourself</h2>
+<p>Do not stop at "all tests passed." Open a fresh terminal in the same checkout, or better, in a clean worktree, and run the project's test command yourself:</p>
+<pre><code>git worktree add ../app-verify HEAD
+cd ../app-verify
+npm test</code></pre>
+<p>Watch the command, the exit code, and the summary line. A pasted transcript can omit a failure, skip a suite, or come from an older run. Your own run is the evidence.</p>
+<p>If the project has lint, typecheck, or a build step, run those too:</p>
+<pre><code>npm run lint
+npx tsc --noEmit
+npm run build</code></pre>
+<p>Use the commands from the repo, not from memory. If <code>package.json</code> has no test script, that is a finding. The agent cannot have passed a test command that does not exist.</p>
+
+<h2>Check that the tests still test the requirement</h2>
+<p>A green suite can hide a weakened check. Read the test diff as carefully as the production diff.</p>
+<ul>
+<li>Did the agent delete or skip a failing test?</li>
+<li>Did an assertion get looser, such as checking that a value exists instead of checking the value?</li>
+<li>Did a new test mock the function under test, so the real path never runs?</li>
+<li>Does the new test fail if you revert the production change?</li>
+</ul>
+<p>The last check is the strongest. Temporarily undo the implementation, run the new test, and confirm it fails. Then restore the implementation and confirm it passes. If the test still passes without the change, it does not prove the requirement.</p>
+
+<h2>Ask for evidence you can re-run</h2>
+<p>When you send the agent back, ask for artifacts, not adjectives:</p>
+<pre><code>For each requirement, report:
+- the file and line that implements it
+- the command you ran
+- the exit code
+- the relevant output
+
+Do not say "done" or "all tests passed" without that output.
+If a check was skipped, say so.</code></pre>
+<p>Then re-run those same commands. Matching output is useful. Your own run is what you merge on.</p>
+
+<h2>Verify the edge the agent did not mention</h2>
+<p>Agents often check the happy path they just built. Pick one case the task named and one it implied:</p>
+<ul>
+<li>Empty input, missing file, or zero rows</li>
+<li>The old behavior that should still work</li>
+<li>A narrow screen, if the change is UI</li>
+<li>A logged-out user, if the change touches auth</li>
+</ul>
+<p>Click through those yourself. A passing unit test does not prove the form error appears on the page.</p>
+
+<h2>A review loop you can reuse</h2>
+<ol>
+<li>Write the requirement checklist before the agent starts.</li>
+<li>Read <code>git diff main...HEAD</code> and map each item to a change.</li>
+<li>Re-run tests, lint, and build in a clean shell.</li>
+<li>Inspect the test diff for skips, weaker asserts, and mocks.</li>
+<li>Revert the implementation once and confirm the new test fails.</li>
+<li>Exercise one edge case by hand.</li>
+<li>Merge only after those checks pass.</li>
+</ol>
+<p>This is slower than trusting the summary. It is how you find the gap between "the agent said it passed" and "the requirement is actually in the branch."</p>
+
+<div class="callout"><p class="kicker">Related kit</p><p>The <a href="https://jordanales5.gumroad.com/l/claude-codex-power-kit" rel="noopener">Claude Code &amp; Codex CLI Power Kit</a> ($19) includes workflows for PR reviews, test writing, and bug triage, plus helpers that summarize diffs before you review them.</p></div>
+        <nav class="next-prev" aria-label="More playbooks">
+          <span><a href="/playbooks/keep-a-session-budget/">&larr; Keep a session budget for Claude Code and Codex CLI</a></span>
+          <span><a href="/kits/">See the kits &rarr;</a></span>
+        </nav>
+      </div>
+    </div>
+  </article>
+  <section id="waitlist">
+    <div class="wrap">
+      <div class="signup">
+        <div class="signup-copy">
+        <p class="kicker">Newsletter</p>
+        <h2>Get new playbooks by email</h2>
+        <p class="muted">New playbooks, workflows, and kits when they ship. No spam, unsubscribe any time.</p>
+        </div>
+        <div class="signup-form">
+        <form id="waitlist-form" data-source="playbooks/verify-agent" novalidate>
+          <label class="sr-only" for="waitlist-email">Email address</label>
+          <input id="waitlist-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+          <button class="btn btn-primary" type="submit">Notify me</button>
+        </form>
+        <p class="form-status" id="waitlist-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-brand"><img src="/assets/reaper-logo.png" width="22" height="26" alt="" loading="lazy"><span>Built by Reaper Development Group</span></div>
+    <div class="links">
+      <a href="https://x.com/Reaperai_dev" rel="noopener">X @Reaperai_dev</a>
+      <a href="https://www.threads.net/@jordan_ales" rel="noopener">Threads @jordan_ales</a>
+      <a href="https://jordanales5.gumroad.com" rel="noopener">Gumroad</a>
+      <a href="mailto:hello@reaperai.dev">hello@reaperai.dev</a>
+    </div>
+    <p class="fine">Reaper AI is independent and not affiliated with or endorsed by Anthropic, OpenAI, or Grok Bot.</p>
+  </div>
+</footer>
+<script src="../../site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keep a session budget for Claude Code and Codex CLI | Reaper AI</title>
+<meta name="description" content="Check your limits before a sprint, keep sessions small, and match the model to the task so you don't run out mid-feature.">
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:title" content="Keep a session budget for Claude Code and Codex CLI | Reaper AI">
+<meta property="og:description" content="Check your limits before a sprint, keep sessions small, and match the model to the task so you don't run out mid-feature.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="canonical" href="https://reaperai.dev/playbooks/keep-a-session-budget/">
+<meta property="og:url" content="https://reaperai.dev/playbooks/keep-a-session-budget/">
+<meta name="twitter:image" content="https://reaperai.dev/assets/og/keep-a-session-budget.png">
+<meta property="og:image" content="https://reaperai.dev/assets/og/keep-a-session-budget.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Playbook preview: Keep a session budget for Claude Code and Codex CLI">
+<meta name="twitter:image:alt" content="Playbook preview: Keep a session budget for Claude Code and Codex CLI">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../styles.css">
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Reaper AI home"><img class="mark" src="/assets/reaper-logo.png" width="30" height="34" alt=""><span class="wordmark"><span class="wm-muted">reaper</span> <span class="wm-bright">ai</span></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../playbooks/" aria-current="page">Playbooks</a>
+      <a href="/workflows/">Workflows</a>
+      <a href="/tools/">Tools</a>
+      <a href="../../kits/">Kits</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <article>
+    <header class="article-head">
+      <div class="wrap">
+        <div class="article-meta"><a href="/playbooks/">&larr; Playbooks</a><span>05</span><span>7 min read</span><span>Last checked: December 29, 2026</span></div>
+        <h1>Keep a session budget for Claude Code and Codex CLI</h1>
+        <p class="lead">Check your limits before a sprint, keep sessions small, and match the model to the task so you don't run out mid-feature.</p>
+      </div>
+    </header>
+    <div class="wrap article-body">
+      <div class="prose">
+
+<p>Hitting a usage limit halfway through a feature is annoying. The fix is mostly planning. Check what you have left before you start, keep each session small, and spend your strongest model only where it changes the result.</p>
+
+<h2>Check your limits before you start</h2>
+<p>Before a long sprint, look at where you stand in both tools.</p>
+<p>In Claude Code, <code>/usage</code> shows session cost, plan usage limits, and activity stats. On Pro, Max, Ultra, Team, and Enterprise plans it breaks down what counts against your plan limits. <code>/cost</code> is an alias for the same command.</p>
+<p>In Codex CLI, <code>/usage</code> opens the usage menu, and <code>/usage daily</code>, <code>/usage weekly</code>, or <code>/usage cumulative</code> shows your token activity. <code>/status</code> shows the session configuration and token usage.</p>
+<p>If you work on a Mac or iPhone, AgentHeadroom is a usage tracker that keeps your AI limits in view, so you can check before you start a big task. It is free for one account. Pro is $7.99 a year or $14.99 as a one-time lifetime purchase.</p>
+<p>If you are already close to a limit, plan the session around it. Do the small, well-defined tasks now and save the open-ended debugging for after the reset.</p>
+
+<h2>Give each session one task</h2>
+<p>Long sessions carry every earlier file read, test run, and wrong turn into each new request. That fills the context window and spends usage on history you no longer need.</p>
+<p>Start a fresh session for each task. Write the task down first: the goal, the files involved, and how you will check the result.</p>
+<pre><code>Task: Add a "forgot password" link to the login form.
+Files: src/pages/login.tsx, src/styles/forms.css
+Done when: the link renders under the password field and
+npm test passes. Don't touch the signup page.</code></pre>
+<p>When the task is done, commit, then clear the session before the next one:</p>
+<pre><code># Claude Code
+/clear
+
+# Codex CLI
+/new</code></pre>
+<p>In Claude Code, <code>/clear</code> starts a new conversation with empty context. You can pass a name, like <code>/clear login form</code>, to label the old conversation in the <code>/resume</code> picker. In Codex CLI, <code>/new</code> starts a new chat inside the same CLI session, and <code>/clear</code> does the same while also clearing the terminal view.</p>
+
+<h2>Compact when you need the history</h2>
+<p>Sometimes the next step depends on what happened earlier in the session. Then compact instead of clearing. Both tools have <code>/compact</code>, which summarizes the conversation so far and frees up context.</p>
+<p>In Claude Code you can tell the summary what to keep:</p>
+<pre><code>/compact Keep the chosen approach for the password reset
+flow, the files changed, and the failing test name.</code></pre>
+<p>In Claude Code, <code>/context</code> shows what is filling the window, so you can see whether a compact is worth it. If a session went off track, <code>/rewind</code> takes the conversation or the code back to an earlier point.</p>
+
+<h2>Match the model to the task</h2>
+<p>In Claude Code, <code>/model</code> switches the model. The docs describe the aliases like this:</p>
+<ul>
+<li><code>haiku</code>: the fast, efficient model for simple tasks.</li>
+<li><code>sonnet</code>: suits lighter, well-scoped tasks.</li>
+<li><code>opus</code>: the recommended starting point for most coding and complex, multi-step work.</li>
+<li><code>opusplan</code>: uses Opus in plan mode, then switches to Sonnet for execution.</li>
+</ul>
+<p>Run <code>/model</code> with no argument to open the picker. Press <code>s</code> on a row to switch for the current session only. Otherwise the choice is saved as your default for new sessions.</p>
+<p><code>/effort</code> sets how much reasoning the model applies. Levels run from <code>low</code> through <code>xhigh</code> to <code>max</code>, depending on the model. Lower effort fits mechanical edits. Save high effort for problems that need it.</p>
+<p>In Codex CLI, <code>/model</code> picks the model and, when the model supports it, the reasoning effort. You can set effort directly:</p>
+<pre><code>/model --reasoning=high</code></pre>
+<p>Use a lower reasoning level for renames, formatting, and small fixes. Turn it up for a bug that crosses several files.</p>
+
+<h2>Plan before you edit</h2>
+<p>A wrong approach costs more than the planning step. Ask for a plan, read it, then let the agent edit.</p>
+<p>Claude Code has <code>/plan</code>, which has Claude write a plan before it starts the work. Codex CLI has <code>/plan</code> too, which switches to plan mode so Codex proposes an execution plan before implementation.</p>
+<p>If the plan names the wrong files or misses a constraint, fix the plan. Don't let the agent start and undo it later.</p>
+
+<h2>Leave a handoff note before you stop</h2>
+<p>If you stop mid-task, or you are close to a limit, have the agent write a short handoff before you close the session:</p>
+<pre><code>Before we stop, write handoff.md with:
+- what is done
+- what is left
+- the files you changed
+- the command to verify the work
+- any decision I should know about
+Keep it under 20 lines.</code></pre>
+<p>Next session, start fresh and point the agent at the note:</p>
+<pre><code>Read handoff.md and continue from "what is left".
+Don't redo finished work.</code></pre>
+<p>This works across tools too. A handoff written by Claude Code is readable by Codex CLI, and the other way around.</p>
+
+<h2>A session checklist</h2>
+<ol>
+<li>Check <code>/usage</code> in each tool you plan to use.</li>
+<li>Write the task: goal, files, and how to verify.</li>
+<li>Ask for a plan with <code>/plan</code> if the change is large.</li>
+<li>Pick the model and effort that fit the task.</li>
+<li>Compact if you still need the history. Clear when you start something new.</li>
+<li>Commit when the task passes its check.</li>
+<li>Write a handoff note if you stop before the task is done.</li>
+</ol>
+
+<div class="callout"><p class="kicker">Related kit</p><p>The <a href="https://jordanales5.gumroad.com/l/claude-codex-power-kit" rel="noopener">Claude Code &amp; Codex CLI Power Kit</a> ($19) includes a routing cheat sheet for choosing between a local command, Claude Code, and Codex CLI. If you are starting from a blank rules file, the free <a href="https://jordanales5.gumroad.com/l/starter-claude-agents-md" rel="noopener">Starter CLAUDE.md &amp; AGENTS.md Pack</a> has five templates you can edit.</p></div>
+        <nav class="next-prev" aria-label="More playbooks">
+          <span><a href="/playbooks/ship-solo-apps-faster/">&larr; Ship solo apps faster with AI coding agents</a></span>
+          <span><a href="/playbooks/independently-verify-coding-agent-work/">How to independently verify a coding agent's work &rarr;</a></span>
+        </nav>
+      </div>
+    </div>
+  </article>
+  <section id="waitlist">
+    <div class="wrap">
+      <div class="signup">
+        <div class="signup-copy">
+        <p class="kicker">Newsletter</p>
+        <h2>Get new playbooks by email</h2>
+        <p class="muted">New playbooks, workflows, and kits when they ship. No spam, unsubscribe any time.</p>
+        </div>
+        <div class="signup-form">
+        <form id="waitlist-form" data-source="playbooks/session-budget" novalidate>
+          <label class="sr-only" for="waitlist-email">Email address</label>
+          <input id="waitlist-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+          <button class="btn btn-primary" type="submit">Notify me</button>
+        </form>
+        <p class="form-status" id="waitlist-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-brand"><img src="/assets/reaper-logo.png" width="22" height="26" alt="" loading="lazy"><span>Built by Reaper Development Group</span></div>
+    <div class="links">
+      <a href="https://x.com/Reaperai_dev" rel="noopener">X @Reaperai_dev</a>
+      <a href="https://www.threads.net/@jordan_ales" rel="noopener">Threads @jordan_ales</a>
+      <a href="https://jordanales5.gumroad.com" rel="noopener">Gumroad</a>
+      <a href="mailto:hello@reaperai.dev">hello@reaperai.dev</a>
+    </div>
+    <p class="fine">Reaper AI is independent and not affiliated with or endorsed by Anthropic, OpenAI, or Grok Bot.</p>
+  </div>
+</footer>
+<script src="../../site.js" defer></script>
+</body>
+</html>
